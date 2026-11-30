@@ -1,0 +1,6 @@
+asset,as_of,source
+SPY,2026-11-27,https://etfiq.com/data/series/spy.json
+AGG,2026-11-27,https://etfiq.com/data/series/agg.json
+TLT,2026-11-27,https://etfiq.com/data/series/tlt.json
+GLD,2026-11-27,https://etfiq.com/data/series/gld.json
+VNQ,2026-11-27,https://etfiq.com/data/series/vnq.json

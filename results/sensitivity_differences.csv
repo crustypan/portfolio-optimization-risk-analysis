@@ -1,0 +1,25 @@
+years,fee_bp,optimized,benchmark,difference
+2,0,Minimum variance,Equal weight,-0.472535657083
+2,0,Minimum variance,60/40,-0.554492857598
+2,0,Maximum Sharpe,Equal weight,0.0468153180369
+2,0,Maximum Sharpe,60/40,-0.0351418824784
+2,5,Minimum variance,Equal weight,-0.473430986435
+2,5,Minimum variance,60/40,-0.555830717006
+2,5,Maximum Sharpe,Equal weight,0.0395765224176
+2,5,Maximum Sharpe,60/40,-0.0428232081539
+2,10,Minimum variance,Equal weight,-0.474324358445
+2,10,Minimum variance,60/40,-0.557166802055
+2,10,Maximum Sharpe,Equal weight,0.0323242125242
+2,10,Maximum Sharpe,60/40,-0.0505182310865
+3,0,Minimum variance,Equal weight,-0.498493916007
+3,0,Minimum variance,60/40,-0.580451116522
+3,0,Maximum Sharpe,Equal weight,0.307904615373
+3,0,Maximum Sharpe,60/40,0.225947414858
+3,5,Minimum variance,Equal weight,-0.498779847058
+3,5,Minimum variance,60/40,-0.58117957763
+3,5,Maximum Sharpe,Equal weight,0.302671047905
+3,5,Maximum Sharpe,60/40,0.220271317333
+3,10,Minimum variance,Equal weight,-0.499063616453
+3,10,Minimum variance,60/40,-0.581906060064
+3,10,Maximum Sharpe,Equal weight,0.297424154403
+3,10,Maximum Sharpe,60/40,0.214581710792
