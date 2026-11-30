@@ -1,0 +1,80 @@
+{
+  "version": "1.0",
+  "assets": [
+    "SPY",
+    "AGG",
+    "TLT",
+    "GLD",
+    "VNQ"
+  ],
+  "sample": [
+    "2015-01-01",
+    "2025-12-31"
+  ],
+  "anchor": "2014-12-31",
+  "oos": [
+    "2018-01-01",
+    "2025-12-31"
+  ],
+  "initial_usd": 100000,
+  "lookback_years": 3,
+  "fees_bp": 5,
+  "cost_grid_bp": [
+    0,
+    5,
+    10
+  ],
+  "lookback_grid": [
+    2,
+    3
+  ],
+  "sessions_per_year": 252,
+  "calendar": "XNYS",
+  "execution": "first session of calendar quarter, at close",
+  "rf": "DGS3MO",
+  "rf_lag": "observation date strictly earlier than interval start date",
+  "rf_formula": "annual percent / 100 * actual calendar days / 365",
+  "first_cash": "no interest credited before first execution; charge half-spread proxy on first purchase",
+  "rolling_correlation_days": 63,
+  "stress": {
+    "2022": [
+      "2022-01-01",
+      "2022-12-31"
+    ],
+    "2020 Q1": [
+      "2020-01-01",
+      "2020-03-31"
+    ]
+  },
+  "bootstrap": {
+    "kind": "paired circular moving-block",
+    "block_sessions": 21,
+    "draws": 5000,
+    "seed": 20261130,
+    "percentiles": [
+      2.5,
+      97.5
+    ]
+  },
+  "tail": {
+    "level": 0.95,
+    "quantile": "linear",
+    "es": "mean of losses greater than or equal to sample VaR"
+  },
+  "benchmarks": {
+    "EW": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "60/40": [
+      0.6,
+      0.4,
+      0,
+      0,
+      0
+    ]
+  }
+}
