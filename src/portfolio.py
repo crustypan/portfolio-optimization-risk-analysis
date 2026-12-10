@@ -1,4 +1,4 @@
-"""Portfolio construction and a self-financing closing-auction simulation."""
+"""构建投资组合，并在回测中模拟按收盘价执行的 self-financing 调仓。"""
 from itertools import combinations
 
 import numpy as np
@@ -20,7 +20,7 @@ def moments(returns, cash):
 
 
 def face_candidates(mu, cov, excess, target=None):
-    """Enumerate stationary allocations on every face of the five-asset simplex."""
+    """枚举五资产权重 simplex 各个面上的驻点。"""
     n = len(mu)
     for face in subsets(n):
         ix = list(face)

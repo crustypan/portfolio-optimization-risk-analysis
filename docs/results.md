@@ -2,31 +2,33 @@
 
 ## Asset risk
 
-![Growth of $100](../figures/01-asset-growth.png)
+![Growth of $100 in each fund](../figures/01-asset-growth.png)
 
-*SPY finished at $400 per $100, while TLT finished at $93.*
+*Each line tracks a hypothetical $100 investment in one fund, with distributions reinvested. SPY finished at $400 per $100, while TLT finished at $93.*
 
-![Correlations](../figures/02-correlations.png)
+![Full-period and rolling correlations](../figures/02-correlations.png)
 
-*The full-period SPY–VNQ correlation was 0.72; SPY–TLT reached -0.51 in 2020 Q1.*
+*The heatmap uses all daily returns. At right, each point uses only the latest 63 trading sessions to show how the stock–bond relationships changed over time. The full-period SPY–VNQ correlation was 0.72. For 2020 Q1 as a whole, the SPY–TLT correlation was -0.51.*
 
 ![Initial efficient frontier](../figures/03-efficient-frontier.png)
 
-*Before the first trade, fitted annual volatility was 2.9% at minimum variance and 3.7% at maximum Sharpe.*
+*The curve shows the lowest estimated volatility for each target return. The four dots show where the strategies sat using only the 2015–2017 data. Before the first trade, fitted annual volatility was 2.9% at minimum variance and 3.7% at maximum Sharpe.*
 
-![Allocations and turnover](../figures/06-weights-turnover.png)
+![Quarterly weights and turnover](../figures/06-weights-turnover.png)
 
-*Across 32 trades, minimum variance allocated an average 92.6% to AGG. Maximum Sharpe traded 77.4% of NAV annually on a one-way basis.*
+*The stacked bars show the target weights at each rebalance. The bottom panel shows one-way turnover, calculated as half the total dollars bought and sold divided by portfolio value before the trade. Across 32 allocation dates, minimum variance allocated an average 92.6% to AGG. Maximum Sharpe traded 77.4% of NAV annually on a one-way basis.*
 
-![Net wealth](../figures/04-net-growth.png)
+![Portfolio value after trading costs](../figures/04-net-growth.png)
 
-*From $100,000, maximum Sharpe ended at $246,469 and 60/40 at $206,173 after costs. Shading marks 2020 Q1 and 2022.*
+*The inset zooms in on the same four net portfolio values during 2020 Q1. From $100,000, maximum Sharpe ended at $246,469 and 60/40 at $206,173 after costs. Shading marks 2020 Q1 and 2022.*
 
-![Drawdowns](../figures/05-drawdowns.png)
+![Portfolio drawdowns](../figures/05-drawdowns.png)
 
-*The deepest decline was -23.6% for equal weight and -17.8% for minimum variance.*
+*Each line measures how far a portfolio fell below its own previous high. Zero means it was at a high, and a lower line means a deeper loss. The deepest decline was -23.6% for equal weight and -17.8% for minimum variance.*
 
 ## Stress periods
+
+**Window DD** measures the deepest drawdown using only the opening value and peaks within that window. **Full-peak DD** also allows the reference peak to come from before the window.
 
 | Window   | Strategy         |   Days | Net return   | Window DD   | Full-peak DD   |   SPY/AGG |   SPY/TLT |
 |:---------|:-----------------|-------:|:-------------|:------------|:---------------|----------:|----------:|
@@ -39,15 +41,15 @@
 | 2020 Q1  | Minimum variance |     62 | 1.17%        | -10.32%     | -10.32%        |     0.155 |    -0.507 |
 | 2020 Q1  | Maximum Sharpe   |     62 | -2.00%       | -12.14%     | -12.14%        |     0.155 |    -0.507 |
 
-![Realized stress attribution](../figures/07-stress-attribution.png)
+![Stress-period attribution](../figures/07-stress-attribution.png)
 
-*In 2022 AGG contributed -12.2 percentage points to minimum variance’s -13.0% result.*
+*Each asset’s gain or loss is divided by the portfolio’s opening value to get its contribution in percentage points. These contributions and trading costs add up to the net return, marked by the diamond. In 2022 AGG contributed -12.2 percentage points to minimum variance’s -13.0% result.*
 
 [All five asset contributions and fee residual](../results/stress.csv)
 
 ## Sensitivity
 
-Net annualized Sharpe by estimation window (years) and cost per traded dollar (bp).
+The table holds the 2018–2025 evaluation period fixed and varies how many years of history go into each rebalance and the fee per dollar traded. The entries are annualized net Sharpe ratios.
 
 |   years |   fee_bp |   60/40 |   Equal weight |   Maximum Sharpe |   Minimum variance |
 |--------:|---------:|--------:|---------------:|-----------------:|-------------------:|

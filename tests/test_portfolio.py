@@ -16,8 +16,8 @@ class Accounting(unittest.TestCase):
         np.testing.assert_allclose(new,np.repeat(capital/1.001/2,2))
         self.assertAlmostEqual(buy+fee,capital)
         self.assertEqual(sell,0.)
-        # One asset earns 20%. Prior holdings of 50 and 50 have become 60 and 50.
-        # To restore 50/50, sell 5.005, buy 4.995, and pay 0.010.
+        # 一项资产上涨 20% 后，两项持仓市值由 50、50 变成 60、50。
+        # 恢复 50/50 目标权重时，卖出 5.005、买入 4.995，并从组合里扣除 0.010 的费用。
         updated,buy,sell,fee=execute(np.array([60.,50.]),0.,np.array([.5,.5]),.001)
         np.testing.assert_allclose(updated,[54.995,54.995])
         np.testing.assert_allclose([buy,sell,fee],[4.995,5.005,.01])
@@ -57,7 +57,7 @@ class HistoricalDesign(unittest.TestCase):
         for name in STRATEGIES:
             gross, trades=simulate(self.r,self.orders,0,name)
             self.assertEqual(gross.fee.sum(),0)
-            # Independent return path, using drifted weights and daily asset returns.
+            # 用漂移后的实际权重和资产日收益独立重算组合 NAV。
             nav=CFG["initial_usd"]
             weights=np.zeros(len(ASSETS))
             s=trades.set_index("date")

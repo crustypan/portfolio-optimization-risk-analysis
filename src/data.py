@@ -1,4 +1,4 @@
-"""Fetch immutable inputs and construct a checked US exchange-session return panel."""
+"""下载并校验数据快照，按 XNYS 交易日对齐各资产的日收益。"""
 import argparse
 import hashlib
 import json

@@ -1,4 +1,4 @@
-"""Evaluation metrics, realized stress attribution and paired uncertainty."""
+"""计算回测指标和压力期收益归因，用 paired bootstrap 估计策略差异的区间。"""
 import numpy as np
 import pandas as pd
 

@@ -1,9 +1,10 @@
-"""Seven static research figures. All panels use the same fund and strategy palettes."""
+"""生成七张研究图，统一各 ETF 和策略的配色。"""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
-from matplotlib.ticker import FuncFormatter, PercentFormatter
+from matplotlib.patches import Rectangle
+from matplotlib.ticker import FuncFormatter, MultipleLocator, PercentFormatter
 import numpy as np
 import pandas as pd
 
@@ -37,9 +38,52 @@ def lines(ax,df,palette):
     date_axis(ax)
 
 
-def shade(ax):
-    for lo,hi in [("2020-01-01","2020-03-31"),("2022-01-01","2022-12-31")]:
-        ax.axvspan(pd.Timestamp(lo),pd.Timestamp(hi),color="#c7cdd4",alpha=.40,zorder=0)
+STRESS_PERIODS = [
+    ("2020-01-01", "2020-03-31", "2020 Q1\nCOVID-19\nsell-off"),
+    ("2022-01-01", "2022-12-31", "2022\nRising rates"),
+]
+
+
+def shade(ax, *, label_periods=False):
+    for start, end, label in STRESS_PERIODS:
+        lo, hi = pd.Timestamp(start), pd.Timestamp(end)
+        ax.axvspan(lo, hi, color="#c7cdd4", alpha=.40, zorder=0)
+        if label_periods:
+            midpoint = mdates.date2num(lo + (hi - lo) / 2)
+            ax.text(midpoint, .835, label, transform=ax.get_xaxis_transform(),
+                    ha="center", va="top", fontsize=11, fontweight="semibold")
+
+
+def add_2020_inset(ax, growth):
+    start, end, *_ = STRESS_PERIODS[0]
+    lo, hi = pd.Timestamp(start), pd.Timestamp(end)
+    inset = ax.inset_axes([.062, .39, .21, .27])
+    inset.set_facecolor("white")
+    for spine in inset.spines.values():
+        spine.set_visible(True)
+        spine.set_color("#a9b3bc")
+
+    lines(inset, growth.loc[lo:hi], STYLE)
+    inset.set_xlim(lo, hi)
+    inset.set_title("2020 Q1 detail", fontsize=9, pad=5)
+    inset.xaxis.set_major_locator(mdates.MonthLocator())
+    inset.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
+    inset.yaxis.set_major_locator(MultipleLocator(10000))
+    inset.yaxis.set_major_formatter(FuncFormatter(lambda v, pos: f"${v / 1000:.0f}k"))
+    inset.tick_params(labelsize=8, length=2)
+
+    # 主图中的框和 inset 使用相同的日期及净值范围。
+    left, right = inset.get_xlim()
+    bottom, top = inset.get_ylim()
+    outline = "#657787"
+    ax.add_patch(Rectangle((left, bottom), right - left, top - bottom,
+                           fill=False, edgecolor=outline, linewidth=.9, zorder=3))
+    ax.annotate(
+        "", xy=(1, 0), xycoords=inset.transAxes,
+        xytext=((left + right) / 2, top), textcoords="data",
+        arrowprops={"arrowstyle": "-", "color": outline, "linewidth": .9,
+                    "shrinkA": 0, "shrinkB": 0},
+    )
 
 
 def render(folder,t,p):
@@ -89,13 +133,14 @@ def render(folder,t,p):
 
     for n,key,title in [(4,"growth","Net portfolio value from $100,000"),(5,"drawdown","Loss from the previous portfolio high")]:
         fig,ax=plt.subplots(figsize=(9,4.5),layout="constrained")
-        shade(ax)
+        shade(ax, label_periods=(n == 4))
         lines(ax,p[key],STYLE)
         ax.set_title(title+" · 2018–2025")
         if n==4:
             ax.yaxis.set_major_formatter(FuncFormatter(lambda v,pos:f"\u0024{v/1000:.0f}k"))
             ax.set_ylabel("After trading costs (USD)")
             ax.legend(ncol=2,loc="upper left")
+            add_2020_inset(ax, p[key])
         else:
             ax.yaxis.set_major_formatter(PercentFormatter(1))
             ax.set_ylabel("Net drawdown")
@@ -146,7 +191,7 @@ def render(folder,t,p):
     for a in axes:
         a.set_xlim(min(x[0] for x in lim),max(x[1] for x in lim))
     axes[0].invert_yaxis()
-    # A shared legend keeps the component keys outside the bars.
+    # 两个压力期共用一个图例，在图下方列出 ETF、交易费用和净收益。
     handles, labels=axes[0].get_legend_handles_labels()
     fig.legend(handles,labels,loc="outside lower center",ncol=7)
     save(fig,7)

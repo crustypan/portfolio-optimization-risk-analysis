@@ -1,4 +1,4 @@
-"""Run the study or execute its five narratives. See README for environment setup."""
+"""运行回测或执行五个 Notebook。环境配置见 README。"""
 import argparse
 import json
 import os
@@ -38,7 +38,7 @@ def run(raw,audit):
 
 
 def notebooks(raw,audit):
-    # Create the requested directories before IPython checks its parent for writability.
+    # 先创建环境变量指定的目录，再让 IPython 检查上一级目录的写权限。
     for key in ("IPYTHONDIR", "JUPYTER_DATA_DIR", "JUPYTER_CONFIG_DIR", "JUPYTER_RUNTIME_DIR"):
         if os.environ.get(key):
             Path(os.environ[key]).mkdir(parents=True,exist_ok=True)
@@ -49,7 +49,7 @@ def notebooks(raw,audit):
         client=NotebookClient(nb,timeout=180,kernel_name="python3",resources={"metadata":{"path":str(BASE/"notebooks")}},
                               record_timing=False)
         client.execute()
-        # Compute on the active interpreter; strip host-dependent version details.
+        # 只保留 Notebook metadata 中的语言名称，避免写入本机的 Python 版本。
         nb.metadata["language_info"]={"name":"python"}
         nbformat.write(nb,path)
         print("Executed",path.name,flush=True)
